@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Complete Ticket Booking System</title>
+
+<style>
+
+body{
+font-family: Arial;
+text-align:center;
+transition:0.5s;
+}
+
+.container{
+margin-top:40px;
+}
+
+select,button,input{
+padding:10px;
+margin:10px;
+font-size:16px;
+}
+
+#timer{
+font-size:35px;
+color:green;
+margin-top:10px;
+}
+
+#counter{
+font-size:20px;
+margin-top:10px;
+}
+
+.active{
+background-color:lightgreen;
+}
+
+.expired{
+background-color:lightcoral;
+}
+
+</style>
+</head>
+
+<body>
+
+<h2>Complete Ticket Booking System</h2>
+
+<div class="container">
+
+<label>Select Ticket</label><br>
+
+<select id="ticket">
+<option>Movie Ticket</option>
+<option>Concert Ticket</option>
+<option>Bus Ticket</option>
+<option>Flight Ticket</option>
+<option>Football Match Ticket</option>
+<option>Train Ticket</option>
+<option>Comedy Show Ticket</option>
+<option>Conference Ticket</option>
+<option>Festival Ticket</option>
+<option>Seminar Ticket</option>
+<option>Exhibition Ticket</option>
+</select>
+
+<br>
+
+<label>Seat Number</label><br>
+
+<input type="number" id="seat" placeholder="Enter Seat Number">
+
+<br>
+
+<button onclick="bookTicket()">Book Ticket</button>
+
+<button onclick="closeTicket()">Close Booking</button>
+
+<h3>Countdown Timer</h3>
+
+<div id="timer">60</div>
+
+<div id="counter">Total Bookings: 0</div>
+
+<p id="status"></p>
+
+</div>
+
+<script>
+
+let time = 60;
+let countdown;
+let bookingCounter = 0;
+
+function bookTicket(){
+
+let ticket = document.getElementById("ticket").value;
+let seat = document.getElementById("seat").value;
+
+if(seat === ""){
+alert("Please enter seat number");
+return;
+}
+
+clearInterval(countdown);
+
+time = 60;
+
+document.body.classList.remove("expired");
+document.body.classList.add("active");
+
+bookingCounter++;
+
+document.getElementById("counter").innerHTML =
+"Total Bookings: " + bookingCounter;
+
+document.getElementById("status").innerHTML =
+"Booked: " + ticket + " | Seat: " + seat;
+
+countdown = setInterval(function(){
+
+time--;
+
+document.getElementById("timer").innerHTML = time;
+
+if(time <= 0){
+
+clearInterval(countdown);
+
+document.body.classList.remove("active");
+document.body.classList.add("expired");
+
+document.getElementById("status").innerHTML =
+"Booking expired. You can book again.";
+
+}
+
+},1000);
+
+}
+
+function closeTicket(){
+
+clearInterval(countdown);
+
+document.body.classList.remove("active");
+document.body.classList.add("expired");
+
+document.getElementById("status").innerHTML =
+"Booking closed successfully.";
+
+document.getElementById("timer").innerHTML = "60";
+
+}
+
+</script>
+
+</body>
+</html>
